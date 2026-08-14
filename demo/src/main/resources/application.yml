@@ -21,4 +21,48 @@ spring:
         format_sql: true
     database-platform: org.hibernate.dialect.MySQL8Dialect
 
+jwt:
+  secret: ${JWT_SECRET:change-this-local-dev-secret-change-this}
+
+management:
+  health:
+    circuitbreakers:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+
+  endpoint:
+      health:
+        show-details: always
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      ratinghotelfallback:
+        register-health-indicator: true
+        event-consumer-buffer-size: 10
+        failure-rate-threshold: 50
+        minimum-number-of-calls: 5
+        automatic-transition-from-open-to-half-open-enabled: true
+        wait-duration-in-open-state: 6s
+        permitted-number-of-calls-in-half-open-state: 3
+        sliding-window-size: 10
+        sliding-window-type: COUNT_BASED
+  retry:
+    instance:
+      rating_hotel:
+        max-attempts:3
+        wait-suration:5s
+  ratelimiter:
+    instance:
+      Rating_Hotel_service_breaker:
+        limit-refresh-period:4s
+        limit-for-period:2
+        timeout-durating:0s
+
+
+
 

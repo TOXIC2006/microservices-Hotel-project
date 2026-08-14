@@ -4,6 +4,17 @@ server:
 spring:
   application:
     name: API-GATEWAY
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            scope:
+              - openid
+              - profile
+              - email
   cloud:
     gateway:
       server:
@@ -30,3 +41,7 @@ eureka:
       defaultZone: http://localhost:8761/eureka/
   instance:
     prefer-ip-address: true
+
+jwt:
+  secret: ${JWT_SECRET:change-this-local-dev-secret-change-this}
+  expiration-ms: 86400000
