@@ -20,4 +20,7 @@ spring:
       hibernate:
         format_sql: true
 
+jwt:
+  secret: ${JWT_SECRET:change-this-local-dev-secret-change-this}
+
 
