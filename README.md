@@ -5,8 +5,6 @@ A distributed hotel management system built with **Spring Boot**, **Spring Cloud
 ---
 
 ## 📐 Microservices Architecture Diagram
-
-```mermaid
 ## 🏗️ Microservices Architecture
 
 ```mermaid
@@ -71,7 +69,6 @@ flowchart TD
     class UserService,HotelService,RatingService service
     class DB_User,DB_Hotel,DB_Rating database
     class Cache cache
-```
 ```
 
 ```
